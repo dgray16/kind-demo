@@ -1,0 +1,9 @@
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+nodes:
+  - role: control-plane # A node that orchestrates other nodes
+  - role: worker  # A node that performs actual work
+    extraPortMappings:
+      - containerPort: 30000
+        hostPort: 80
+        protocol: TCP
